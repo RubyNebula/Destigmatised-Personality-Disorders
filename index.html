@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,9 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    /* ------------------------------
-       BRAND COLOURS
-    ------------------------------ */
+    /* BRAND COLOURS */
 
     :root {
       --cream: #F7F0E8;
@@ -89,9 +86,7 @@
       margin-bottom: 42px;
     }
 
-    /* ------------------------------
-       NAVIGATION
-    ------------------------------ */
+    /* NAVIGATION */
 
     header {
       position: sticky;
@@ -134,10 +129,80 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 27px;
+      gap: 18px;
       list-style: none;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       font-weight: 600;
+    }
+
+    .directory-section {
+      padding: 90px 0;
+    }
+
+    .directory-section:nth-of-type(even) {
+      background: var(--white);
+    }
+
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .directory-card {
+      background: var(--white);
+      border: 1px solid #E9DCD5;
+      border-radius: 10px;
+      padding: 25px;
+    }
+
+    .directory-card h3 {
+      color: var(--burgundy);
+      margin-bottom: 10px;
+      font-size: 1.12rem;
+    }
+
+    .directory-card p {
+      color: var(--muted);
+      font-size: 0.91rem;
+      margin-bottom: 12px;
+    }
+
+    .directory-card a {
+      color: var(--burgundy);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .resource-note {
+      margin-top: 25px;
+      padding: 20px 24px;
+      background: var(--blush);
+      border-left: 4px solid var(--terracotta);
+      border-radius: 8px;
+      color: var(--brown);
+    }
+
+    .crisis-section {
+      background: #FFF8F5;
+      padding: 90px 0;
+    }
+
+    .crisis-section .directory-card {
+      background: white;
+    }
+
+    .crisis-warning {
+      background: #F3E1DE;
+      border-left: 5px solid var(--burgundy);
+      padding: 22px 25px;
+      border-radius: 8px;
+      margin-bottom: 32px;
+    }
+
+    .crisis-warning strong {
+      color: var(--burgundy);
     }
 
     .nav-links a:hover {
@@ -165,9 +230,7 @@
       cursor: pointer;
     }
 
-    /* ------------------------------
-       HERO
-    ------------------------------ */
+    /* HERO */
 
     .hero {
       padding: 105px 0 95px;
@@ -234,7 +297,7 @@
       background: var(--blush);
     }
 
-    /* Abstract hero artwork */
+    /* ABSTRACT HERO ARTWORK */
 
     .hero-art {
       position: relative;
@@ -292,9 +355,7 @@
       letter-spacing: 1px;
     }
 
-    /* ------------------------------
-       MISSION STRIP
-    ------------------------------ */
+    /* MISSION STRIP */
 
     .mission-strip {
       background: var(--burgundy);
@@ -310,9 +371,7 @@
       letter-spacing: 0.2px;
     }
 
-    /* ------------------------------
-       INTRODUCTION
-    ------------------------------ */
+    /* INTRODUCTION */
 
     .introduction {
       padding: 100px 0;
@@ -342,9 +401,7 @@
       color: var(--brown);
     }
 
-    /* ------------------------------
-       CONDITIONS
-    ------------------------------ */
+    /* CONDITIONS */
 
     .conditions {
       background: var(--white);
@@ -400,9 +457,7 @@
       color: var(--terracotta);
     }
 
-    /* ------------------------------
-       STIGMA SECTION
-    ------------------------------ */
+    /* STIGMA SECTION */
 
     .stigma {
       padding: 105px 0;
@@ -450,9 +505,7 @@
       margin-bottom: 20px;
     }
 
-    /* ------------------------------
-       RESOURCE SECTIONS
-    ------------------------------ */
+    /* RESOURCE SECTIONS */
 
     .resources {
       background: var(--burgundy);
@@ -495,9 +548,7 @@
       font-size: 0.9rem;
     }
 
-    /* ------------------------------
-       ABOUT
-    ------------------------------ */
+    /* ABOUT */
 
     .about {
       padding: 100px 0;
@@ -523,9 +574,7 @@
       margin: 30px 0;
     }
 
-    /* ------------------------------
-       FOOTER
-    ------------------------------ */
+    /* FOOTER */
 
     footer {
       background: var(--brown);
@@ -578,14 +627,16 @@
       gap: 12px;
     }
 
-    /* ------------------------------
-       RESPONSIVE DESIGN
-    ------------------------------ */
+    /* RESPONSIVE DESIGN */
 
     @media (max-width: 850px) {
       .nav-links {
-        gap: 14px;
-        font-size: 0.78rem;
+        gap: 10px;
+        font-size: 0.7rem;
+      }
+
+      .directory-grid {
+        grid-template-columns: 1fr 1fr;
       }
 
       .hero-grid {
@@ -670,7 +721,8 @@
       }
 
       .condition-grid,
-      .resource-grid {
+      .resource-grid,
+      .directory-grid {
         grid-template-columns: 1fr;
       }
 
@@ -684,7 +736,7 @@
       }
     }
 
-    /* Respect reduced motion preferences */
+    /* RESPECT REDUCED MOTION PREFERENCES */
 
     @media (prefers-reduced-motion: reduce) {
       html {
@@ -721,10 +773,11 @@
 
       <ul class="nav-links" id="navLinks">
         <li><a href="#home">Home</a></li>
-        <li><a href="#understanding">Understanding</a></li>
-        <li><a href="#stigma">Beyond the Stigma</a></li>
-        <li><a href="#resources">Resources</a></li>
-        <li><a href="#about" class="nav-cta">Our Mission</a></li>
+        <li><a href="#conditions">Conditions</a></li>
+        <li><a href="#support-tools">Support tools</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#websites">Websites</a></li>
+        <li><a href="#crisis-support" class="nav-cta">Crisis support</a></li>
       </ul>
 
     </nav>
@@ -739,7 +792,7 @@
       <div class="container hero-grid">
 
         <div>
-          <p class="eyebrow">Understanding beyond the label</p>
+          <p class="eyebrow">Understanding &quot;Destigmatised – Personality Disorders&quot;</p>
 
           <h1>
             Challenging misconceptions.
@@ -747,16 +800,15 @@
           </h1>
 
           <p class="hero-description">
-            Personality disorders are complex human experiences,
-            not character flaws, moral failings or reasons to deny
-            someone compassion.
-
-            Explore evidence-informed information, lived experiences
-            and resources that challenge stigma and encourage understanding.
+            People with personality disorders deserve care, compassion and
+            understanding. At <strong>Destigmatised</strong>, the humanity,
+            dignity, and potential for healing of those with personality
+            disorders is honoured. Explore this page for evidence-based
+            information, resources, and lived experiences.
           </p>
 
           <div class="button-group">
-            <a href="#understanding" class="button button-primary">
+            <a href="#conditions" class="button button-primary">
               Explore the conditions →
             </a>
 
@@ -771,7 +823,7 @@
           <div class="art-shape"></div>
           <div class="art-shape-two"></div>
           <div class="art-shape-three"></div>
-          <span class="art-caption">BEYOND THE LABEL</span>
+          <span class="art-caption">DESTIGMATISED</span>
         </div>
 
       </div>
@@ -782,10 +834,7 @@
 
     <section class="mission-strip">
       <div class="container">
-        <p>
-          A diagnosis is not a character judgement.
-          Every person deserves dignity.
-        </p>
+        <p>A diagnosis should not determine who is worthy.</p>
       </div>
     </section>
 
@@ -805,10 +854,9 @@
 
         <div>
           <p class="section-intro">
-            Personality disorders are frequently misunderstood.
-            Public conversations can be shaped by stereotypes,
-            sensationalism and misinformation rather than
-            psychological evidence and human understanding.
+            Personality disorder stigma is alive and real. Evidence-based
+            education, care ethics and a commitment to mental health advocacy
+            can combat misinformation, demonisation and judgement.
           </p>
 
           <div class="intro-highlight">
@@ -829,7 +877,7 @@
 
     <!-- UNDERSTANDING THE CONDITIONS -->
 
-    <section class="conditions" id="understanding">
+    <section class="conditions" id="conditions">
       <div class="container">
 
         <p class="eyebrow">Knowledge and understanding</p>
@@ -839,71 +887,82 @@
         </h2>
 
         <p class="section-intro">
-          Explore the four personality disorders commonly grouped
-          within Cluster B. Each involves distinct diagnostic
-          characteristics and individual experiences.
+          The descriptions below follow the three-cluster grouping used in
+          the DSM-5-TR. These groupings are one way of organising diagnoses;
+          they do not define a person or capture the full complexity of anyone's
+          experience.
         </p>
 
         <div class="condition-grid">
 
           <article class="condition-card">
-            <p class="condition-number">01 / CLUSTER B</p>
-
-            <h3>Borderline Personality Disorder</h3>
-
-            <p>
-              Learn about emotional experiences, relationships,
-              identity, diagnosis, treatment and lived experience.
-            </p>
-
-            <a href="#resources" class="text-link">
-              Explore resources →
-            </a>
+            <p class="condition-number">CLUSTER A</p>
+            <h3>Paranoid Personality Disorder</h3>
+            <p>Often involves persistent distrust or suspicion of other people, including interpreting others' motives as harmful.</p>
+            <a href="https://www.psychiatry.org/patients-families/personality-disorders" class="text-link" target="_blank" rel="noopener">Read an overview →</a>
           </article>
 
           <article class="condition-card">
-            <p class="condition-number">02 / CLUSTER B</p>
-
-            <h3>Narcissistic Personality Disorder</h3>
-
-            <p>
-              Explore diagnostic characteristics, self-image,
-              interpersonal experiences and common misconceptions.
-            </p>
-
-            <a href="#resources" class="text-link">
-              Explore resources →
-            </a>
+            <p class="condition-number">CLUSTER A</p>
+            <h3>Schizoid Personality Disorder</h3>
+            <p>Often involves detachment from social relationships and a more limited outward expression of emotion.</p>
+            <a href="https://www.psychiatry.org/patients-families/personality-disorders" class="text-link" target="_blank" rel="noopener">Read an overview →</a>
           </article>
 
           <article class="condition-card">
-            <p class="condition-number">03 / CLUSTER B</p>
-
-            <h3>Histrionic Personality Disorder</h3>
-
-            <p>
-              Understand the diagnostic features, patterns of
-              emotional expression and interpersonal experiences.
-            </p>
-
-            <a href="#resources" class="text-link">
-              Explore resources →
-            </a>
+            <p class="condition-number">CLUSTER A</p>
+            <h3>Schizotypal Personality Disorder</h3>
+            <p>Can involve social and interpersonal difficulties, unusual beliefs or perceptions, and distinctive patterns of thinking or behaviour.</p>
+            <a href="https://www.psychiatry.org/patients-families/personality-disorders" class="text-link" target="_blank" rel="noopener">Read an overview →</a>
           </article>
 
           <article class="condition-card">
-            <p class="condition-number">04 / CLUSTER B</p>
-
+            <p class="condition-number">CLUSTER B</p>
             <h3>Antisocial Personality Disorder</h3>
+            <p>Can involve persistent patterns of disregard for, and violation of, the rights of others. A diagnosis should never be used as a substitute for understanding an individual.</p>
+            <a href="https://www.psychiatry.org/patients-families/personality-disorders" class="text-link" target="_blank" rel="noopener">Read an overview →</a>
+          </article>
 
-            <p>
-              Examine the diagnostic criteria, behavioural patterns,
-              research and misconceptions surrounding the diagnosis.
-            </p>
+          <article class="condition-card">
+            <p class="condition-number">CLUSTER B</p>
+            <h3>Borderline Personality Disorder</h3>
+            <p>Can involve difficulties with emotion regulation, self-image and relationships, often alongside intense emotional experiences.</p>
+            <a href="https://www.psychiatry.org/patients-families/personality-disorders" class="text-link" target="_blank" rel="noopener">Read an overview →</a>
+          </article>
 
-            <a href="#resources" class="text-link">
-              Explore resources →
-            </a>
+          <article class="condition-card">
+            <p class="condition-number">CLUSTER B</p>
+            <h3>Histrionic Personality Disorder</h3>
+            <p>Can involve patterns of heightened emotional expression and a strong desire to be noticed or reassured by others.</p>
+            <a href="https://www.psychiatry.org/patients-families/personality-disorders" class="text-link" target="_blank" rel="noopener">Read an overview →</a>
+          </article>
+
+          <article class="condition-card">
+            <p class="condition-number">CLUSTER B</p>
+            <h3>Narcissistic Personality Disorder</h3>
+            <p>Can involve difficulties around self-esteem, self-image, empathy and relationships. Experiences vary considerably between individuals.</p>
+            <a href="https://www.psychiatry.org/patients-families/personality-disorders" class="text-link" target="_blank" rel="noopener">Read an overview →</a>
+          </article>
+
+          <article class="condition-card">
+            <p class="condition-number">CLUSTER C</p>
+            <h3>Avoidant Personality Disorder</h3>
+            <p>Often involves social inhibition, feelings of inadequacy and heightened sensitivity to criticism or rejection.</p>
+            <a href="https://www.psychiatry.org/patients-families/personality-disorders" class="text-link" target="_blank" rel="noopener">Read an overview →</a>
+          </article>
+
+          <article class="condition-card">
+            <p class="condition-number">CLUSTER C</p>
+            <h3>Dependent Personality Disorder</h3>
+            <p>Often involves a strong need for reassurance or support and difficulty feeling able to make everyday decisions independently.</p>
+            <a href="https://www.psychiatry.org/patients-families/personality-disorders" class="text-link" target="_blank" rel="noopener">Read an overview →</a>
+          </article>
+
+          <article class="condition-card">
+            <p class="condition-number">CLUSTER C</p>
+            <h3>Obsessive-Compulsive Personality Disorder</h3>
+            <p>Often involves a persistent focus on order, perfectionism and control. It is distinct from obsessive-compulsive disorder (OCD).</p>
+            <a href="https://www.psychiatry.org/patients-families/personality-disorders" class="text-link" target="_blank" rel="noopener">Read an overview →</a>
           </article>
 
         </div>
@@ -919,7 +978,7 @@
         <div class="stigma-art" aria-hidden="true"></div>
 
         <div class="stigma-copy">
-          <p class="eyebrow">Beyond the stereotypes</p>
+          <p class="eyebrow">Challenging the stereotypes</p>
 
           <h2 class="section-title">
             A diagnosis does not erase someone's humanity.
@@ -1020,130 +1079,3 @@
         </div>
       </div>
     </section>
-
-
-    <!-- ABOUT / MISSION -->
-
-    <section class="about" id="about">
-      <div class="container about-content">
-
-        <p class="eyebrow">Our mission</p>
-
-        <h2 class="section-title">
-          Beyond the label. Beyond the stigma.
-        </h2>
-
-        <p class="about-quote">
-          "People deserve to be understood,
-          not reduced to the labels attached to them."
-        </p>
-
-        <p>
-          Destigmatised is an educational initiative dedicated
-          to improving understanding of personality disorders
-          through psychological education, research-informed
-          resources and greater recognition of lived experience.
-        </p>
-
-        <p>
-          We believe that meaningful conversations begin with
-          curiosity, critical thinking and compassion.
-        </p>
-
-        <a href="#home" class="button button-secondary">
-          Back to the beginning ↑
-        </a>
-
-      </div>
-    </section>
-
-  </main>
-
-
-  <!-- FOOTER -->
-
-  <footer>
-    <div class="container">
-
-      <div class="footer-grid">
-
-        <div>
-          <div class="footer-brand">Destigmatised.</div>
-
-          <p>
-            Challenging misconceptions.
-            Restoring humanity.
-          </p>
-        </div>
-
-        <div>
-          <h4>Explore</h4>
-
-          <div class="footer-links">
-            <a href="#understanding">Understanding</a>
-            <a href="#stigma">Beyond the Stigma</a>
-            <a href="#resources">Resources</a>
-          </div>
-        </div>
-
-        <div>
-          <h4>Information</h4>
-
-          <div class="footer-links">
-            <a href="#about">Our Mission</a>
-            <a href="#about">About Destigmatised</a>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="footer-bottom">
-        <p>© <span id="year"></span> Destigmatised. All rights reserved.</p>
-
-        <p>
-          An educational resource. Not a substitute for
-          professional mental health care.
-        </p>
-      </div>
-
-    </div>
-  </footer>
-
-
-  <!-- JAVASCRIPT -->
-
-  <script>
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
-
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("active");
-
-      menuToggle.setAttribute("aria-expanded", isOpen);
-      menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu"
-      );
-
-      menuToggle.textContent = isOpen ? "×" : "☰";
-    });
-
-    // Close mobile menu after selecting a navigation link
-
-    document.querySelectorAll(".nav-links a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
-        menuToggle.textContent = "☰";
-      });
-    });
-
-    // Automatically update the copyright year
-
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
-
-</body>
-</html>
