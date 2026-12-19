@@ -1,0 +1,1149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Destigmatised is an evidence-informed educational platform challenging misconceptions and stigma surrounding personality disorders.">
+  <meta name="theme-color" content="#F7F0E8">
+
+  <title>Destigmatised | Personality Disorders</title>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ------------------------------
+       BRAND COLOURS
+    ------------------------------ */
+
+    :root {
+      --cream: #F7F0E8;
+      --burgundy: #713746;
+      --rose: #D9AEB5;
+      --terracotta: #A87862;
+      --brown: #493832;
+      --blush: #EADBD3;
+      --white: #FFFCF9;
+      --muted: #806B65;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--brown);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Manrope', sans-serif;
+      line-height: 1.2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      color: var(--terracotta);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      color: var(--burgundy);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 18px;
+    }
+
+    .section-intro {
+      max-width: 680px;
+      color: var(--muted);
+      margin-bottom: 42px;
+    }
+
+    /* ------------------------------
+       NAVIGATION
+    ------------------------------ */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 240, 232, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(113, 55, 70, 0.12);
+    }
+
+    .navbar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      color: var(--burgundy);
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .brand-subtitle {
+      font-size: 0.59rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-top: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      list-style: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--terracotta);
+    }
+
+    .nav-cta {
+      background: var(--burgundy);
+      color: white;
+      padding: 11px 19px;
+      border-radius: 6px;
+    }
+
+    .nav-cta:hover {
+      background: var(--brown);
+      color: white !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: none;
+      color: var(--burgundy);
+      font-size: 1.7rem;
+      cursor: pointer;
+    }
+
+    /* ------------------------------
+       HERO
+    ------------------------------ */
+
+    .hero {
+      padding: 105px 0 95px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .hero h1 {
+      color: var(--burgundy);
+      font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+      letter-spacing: -3px;
+      max-width: 690px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      color: var(--terracotta);
+    }
+
+    .hero-description {
+      color: var(--muted);
+      max-width: 570px;
+      font-size: 1.05rem;
+      margin-bottom: 32px;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 14px 23px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .button-primary {
+      background: var(--burgundy);
+      color: white;
+    }
+
+    .button-primary:hover {
+      background: var(--brown);
+      transform: translateY(-2px);
+    }
+
+    .button-secondary {
+      border: 1px solid var(--burgundy);
+      color: var(--burgundy);
+    }
+
+    .button-secondary:hover {
+      background: var(--blush);
+    }
+
+    /* Abstract hero artwork */
+
+    .hero-art {
+      position: relative;
+      min-height: 390px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .art-circle {
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      background: var(--blush);
+      border-radius: 50%;
+    }
+
+    .art-shape {
+      position: absolute;
+      width: 210px;
+      height: 260px;
+      background: var(--burgundy);
+      border-radius: 52% 48% 63% 37% / 42% 55% 45% 58%;
+      transform: rotate(-24deg);
+      opacity: 0.95;
+    }
+
+    .art-shape-two {
+      position: absolute;
+      width: 145px;
+      height: 180px;
+      background: var(--rose);
+      border-radius: 48% 52% 37% 63% / 54% 42% 58% 46%;
+      transform: rotate(35deg);
+      right: 4%;
+      top: 8%;
+    }
+
+    .art-shape-three {
+      position: absolute;
+      width: 95px;
+      height: 95px;
+      background: var(--terracotta);
+      border-radius: 50%;
+      bottom: 9%;
+      left: 8%;
+    }
+
+    .art-caption {
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+    }
+
+    /* ------------------------------
+       MISSION STRIP
+    ------------------------------ */
+
+    .mission-strip {
+      background: var(--burgundy);
+      color: white;
+      padding: 28px 0;
+      text-align: center;
+    }
+
+    .mission-strip p {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    /* ------------------------------
+       INTRODUCTION
+    ------------------------------ */
+
+    .introduction {
+      padding: 100px 0;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    .intro-highlight {
+      background: var(--blush);
+      padding: 35px;
+      border-radius: 12px;
+      border-left: 5px solid var(--terracotta);
+    }
+
+    .intro-highlight h3 {
+      color: var(--burgundy);
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+    }
+
+    .intro-highlight p {
+      color: var(--brown);
+    }
+
+    /* ------------------------------
+       CONDITIONS
+    ------------------------------ */
+
+    .conditions {
+      background: var(--white);
+      padding: 100px 0;
+    }
+
+    .condition-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .condition-card {
+      padding: 32px;
+      border: 1px solid #E9DCD5;
+      border-radius: 10px;
+      background: var(--cream);
+      transition: 0.2s ease;
+    }
+
+    .condition-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--rose);
+    }
+
+    .condition-number {
+      color: var(--terracotta);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .condition-card h3 {
+      color: var(--burgundy);
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .condition-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .text-link {
+      color: var(--burgundy);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .text-link:hover {
+      color: var(--terracotta);
+    }
+
+    /* ------------------------------
+       STIGMA SECTION
+    ------------------------------ */
+
+    .stigma {
+      padding: 105px 0;
+    }
+
+    .stigma-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .stigma-art {
+      background: var(--blush);
+      min-height: 330px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stigma-art::before {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border: 2px solid var(--burgundy);
+      border-radius: 50%;
+    }
+
+    .stigma-art::after {
+      content: "HUMANITY";
+      position: absolute;
+      color: var(--burgundy);
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+    }
+
+    .stigma-copy p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* ------------------------------
+       RESOURCE SECTIONS
+    ------------------------------ */
+
+    .resources {
+      background: var(--burgundy);
+      color: white;
+      padding: 90px 0;
+    }
+
+    .resources .eyebrow {
+      color: var(--rose);
+    }
+
+    .resources .section-title {
+      color: white;
+    }
+
+    .resources .section-intro {
+      color: #F1DDE0;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .resource-card {
+      padding: 30px;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 9px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .resource-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    .resource-card p {
+      color: #F1DDE0;
+      font-size: 0.9rem;
+    }
+
+    /* ------------------------------
+       ABOUT
+    ------------------------------ */
+
+    .about {
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .about-content {
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .about-quote {
+      color: var(--burgundy);
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 30px 0;
+    }
+
+    /* ------------------------------
+       FOOTER
+    ------------------------------ */
+
+    footer {
+      background: var(--brown);
+      color: white;
+      padding: 55px 0 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 45px;
+      margin-bottom: 45px;
+    }
+
+    .footer-brand {
+      color: var(--rose);
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    footer p,
+    footer a {
+      color: #E6DAD4;
+      font-size: 0.86rem;
+    }
+
+    footer h4 {
+      margin-bottom: 15px;
+      color: white;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    footer a:hover {
+      color: var(--rose);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ------------------------------
+       RESPONSIVE DESIGN
+    ------------------------------ */
+
+    @media (max-width: 850px) {
+      .nav-links {
+        gap: 14px;
+        font-size: 0.78rem;
+      }
+
+      .hero-grid {
+        gap: 25px;
+      }
+
+      .hero-art {
+        min-height: 300px;
+      }
+
+      .art-circle {
+        width: 240px;
+        height: 240px;
+      }
+
+      .art-shape {
+        width: 165px;
+        height: 210px;
+      }
+
+      .intro-grid,
+      .stigma-grid {
+        gap: 35px;
+      }
+
+      .resource-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .navbar {
+        min-height: 72px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--cream);
+        padding: 25px 5%;
+        border-bottom: 1px solid var(--blush);
+        flex-direction: column;
+        align-items: flex-start;
+        font-size: 0.95rem;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hero {
+        padding: 65px 0;
+      }
+
+      .hero-grid,
+      .intro-grid,
+      .stigma-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        letter-spacing: -2px;
+      }
+
+      .hero-art {
+        min-height: 280px;
+      }
+
+      .introduction,
+      .conditions,
+      .stigma,
+      .about {
+        padding: 70px 0;
+      }
+
+      .condition-grid,
+      .resource-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+    }
+
+    /* Respect reduced motion preferences */
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <header>
+    <nav class="navbar container" aria-label="Main navigation">
+
+      <a href="#home" class="brand">
+        <span class="brand-name">Destigmatised.</span>
+        <span class="brand-subtitle">PERSONALITY DISORDERS</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#understanding">Understanding</a></li>
+        <li><a href="#stigma">Beyond the Stigma</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#about" class="nav-cta">Our Mission</a></li>
+      </ul>
+
+    </nav>
+  </header>
+
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+
+        <div>
+          <p class="eyebrow">Understanding beyond the label</p>
+
+          <h1>
+            Challenging misconceptions.
+            <span>Restoring humanity.</span>
+          </h1>
+
+          <p class="hero-description">
+            Personality disorders are complex human experiences,
+            not character flaws, moral failings or reasons to deny
+            someone compassion.
+
+            Explore evidence-informed information, lived experiences
+            and resources that challenge stigma and encourage understanding.
+          </p>
+
+          <div class="button-group">
+            <a href="#understanding" class="button button-primary">
+              Explore the conditions →
+            </a>
+
+            <a href="#about" class="button button-secondary">
+              Discover our mission
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-circle"></div>
+          <div class="art-shape"></div>
+          <div class="art-shape-two"></div>
+          <div class="art-shape-three"></div>
+          <span class="art-caption">BEYOND THE LABEL</span>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- MISSION STRIP -->
+
+    <section class="mission-strip">
+      <div class="container">
+        <p>
+          A diagnosis is not a character judgement.
+          Every person deserves dignity.
+        </p>
+      </div>
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="introduction">
+      <div class="container intro-grid">
+
+        <div>
+          <p class="eyebrow">Why we exist</p>
+
+          <h2 class="section-title">
+            There is more to a person than a diagnosis.
+          </h2>
+        </div>
+
+        <div>
+          <p class="section-intro">
+            Personality disorders are frequently misunderstood.
+            Public conversations can be shaped by stereotypes,
+            sensationalism and misinformation rather than
+            psychological evidence and human understanding.
+          </p>
+
+          <div class="intro-highlight">
+            <h3>Understanding should replace assumptions.</h3>
+
+            <p>
+              Destigmatised exists to make reliable information
+              accessible, challenge harmful misconceptions and
+              recognise the humanity of people living with
+              personality disorders.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- UNDERSTANDING THE CONDITIONS -->
+
+    <section class="conditions" id="understanding">
+      <div class="container">
+
+        <p class="eyebrow">Knowledge and understanding</p>
+
+        <h2 class="section-title">
+          Understanding personality disorders.
+        </h2>
+
+        <p class="section-intro">
+          Explore the four personality disorders commonly grouped
+          within Cluster B. Each involves distinct diagnostic
+          characteristics and individual experiences.
+        </p>
+
+        <div class="condition-grid">
+
+          <article class="condition-card">
+            <p class="condition-number">01 / CLUSTER B</p>
+
+            <h3>Borderline Personality Disorder</h3>
+
+            <p>
+              Learn about emotional experiences, relationships,
+              identity, diagnosis, treatment and lived experience.
+            </p>
+
+            <a href="#resources" class="text-link">
+              Explore resources →
+            </a>
+          </article>
+
+          <article class="condition-card">
+            <p class="condition-number">02 / CLUSTER B</p>
+
+            <h3>Narcissistic Personality Disorder</h3>
+
+            <p>
+              Explore diagnostic characteristics, self-image,
+              interpersonal experiences and common misconceptions.
+            </p>
+
+            <a href="#resources" class="text-link">
+              Explore resources →
+            </a>
+          </article>
+
+          <article class="condition-card">
+            <p class="condition-number">03 / CLUSTER B</p>
+
+            <h3>Histrionic Personality Disorder</h3>
+
+            <p>
+              Understand the diagnostic features, patterns of
+              emotional expression and interpersonal experiences.
+            </p>
+
+            <a href="#resources" class="text-link">
+              Explore resources →
+            </a>
+          </article>
+
+          <article class="condition-card">
+            <p class="condition-number">04 / CLUSTER B</p>
+
+            <h3>Antisocial Personality Disorder</h3>
+
+            <p>
+              Examine the diagnostic criteria, behavioural patterns,
+              research and misconceptions surrounding the diagnosis.
+            </p>
+
+            <a href="#resources" class="text-link">
+              Explore resources →
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- CHALLENGING STIGMA -->
+
+    <section class="stigma" id="stigma">
+      <div class="container stigma-grid">
+
+        <div class="stigma-art" aria-hidden="true"></div>
+
+        <div class="stigma-copy">
+          <p class="eyebrow">Beyond the stereotypes</p>
+
+          <h2 class="section-title">
+            A diagnosis does not erase someone's humanity.
+          </h2>
+
+          <p>
+            Stigma can influence how people understand personality
+            disorders, how individuals are treated and whether
+            people feel safe seeking support.
+          </p>
+
+          <p>
+            We challenge oversimplified narratives and encourage
+            conversations grounded in research, nuance and respect.
+          </p>
+
+          <a href="#resources" class="button button-primary">
+            Explore our resources →
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- RESOURCES -->
+
+    <section class="resources" id="resources">
+      <div class="container">
+
+        <p class="eyebrow">Explore and learn</p>
+
+        <h2 class="section-title">
+          Knowledge changes perspectives.
+        </h2>
+
+        <p class="section-intro">
+          Understanding goes beyond diagnostic criteria.
+          Explore different perspectives and areas of learning.
+        </p>
+
+        <div class="resource-grid">
+
+          <article class="resource-card">
+            <h3>Psychological Education</h3>
+
+            <p>
+              Evidence-informed explanations of diagnoses,
+              symptoms, treatment approaches and psychological research.
+            </p>
+          </article>
+
+          <article class="resource-card">
+            <h3>Lived Experiences</h3>
+
+            <p>
+              Personal perspectives that recognise the diversity
+              and individuality of human experiences.
+            </p>
+          </article>
+
+          <article class="resource-card">
+            <h3>Relationships and Connection</h3>
+
+            <p>
+              Explore relationships, communication, emotional
+              experiences and interpersonal understanding.
+            </p>
+          </article>
+
+          <article class="resource-card">
+            <h3>Challenging Misconceptions</h3>
+
+            <p>
+              Examine stereotypes, misinformation and the impact
+              of stigma on individuals and communities.
+            </p>
+          </article>
+
+          <article class="resource-card">
+            <h3>Research and Evidence</h3>
+
+            <p>
+              Discover psychological literature, research findings
+              and further educational reading.
+            </p>
+          </article>
+
+          <article class="resource-card">
+            <h3>Support and Resources</h3>
+
+            <p>
+              Find information about professional support,
+              relevant services and pathways to further assistance.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ABOUT / MISSION -->
+
+    <section class="about" id="about">
+      <div class="container about-content">
+
+        <p class="eyebrow">Our mission</p>
+
+        <h2 class="section-title">
+          Beyond the label. Beyond the stigma.
+        </h2>
+
+        <p class="about-quote">
+          "People deserve to be understood,
+          not reduced to the labels attached to them."
+        </p>
+
+        <p>
+          Destigmatised is an educational initiative dedicated
+          to improving understanding of personality disorders
+          through psychological education, research-informed
+          resources and greater recognition of lived experience.
+        </p>
+
+        <p>
+          We believe that meaningful conversations begin with
+          curiosity, critical thinking and compassion.
+        </p>
+
+        <a href="#home" class="button button-secondary">
+          Back to the beginning ↑
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div>
+          <div class="footer-brand">Destigmatised.</div>
+
+          <p>
+            Challenging misconceptions.
+            Restoring humanity.
+          </p>
+        </div>
+
+        <div>
+          <h4>Explore</h4>
+
+          <div class="footer-links">
+            <a href="#understanding">Understanding</a>
+            <a href="#stigma">Beyond the Stigma</a>
+            <a href="#resources">Resources</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Information</h4>
+
+          <div class="footer-links">
+            <a href="#about">Our Mission</a>
+            <a href="#about">About Destigmatised</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Destigmatised. All rights reserved.</p>
+
+        <p>
+          An educational resource. Not a substitute for
+          professional mental health care.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("active");
+
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    // Close mobile menu after selecting a navigation link
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // Automatically update the copyright year
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
